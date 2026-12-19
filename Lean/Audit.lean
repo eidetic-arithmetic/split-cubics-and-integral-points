@@ -1,0 +1,32 @@
+import IntegralCubics
+
+#print axioms IntegralCubics.Split.local_points
+#print axioms IntegralCubics.Split.padic_points
+#print axioms IntegralCubics.Split.real_points
+#print axioms IntegralCubics.Split.size
+#print axioms IntegralCubics.Split.nonzero
+#print axioms IntegralCubics.Split.dominates
+#print axioms IntegralCubics.Split.no_integral_points
+#print axioms IntegralCubics.Split.transverse
+#print axioms IntegralCubics.Split.jacobian
+#print axioms IntegralCubics.Circle.local_points
+#print axioms IntegralCubics.Circle.padic_points
+#print axioms IntegralCubics.Circle.real_points
+#print axioms IntegralCubics.Circle.intersections
+#print axioms IntegralCubics.Circle.jacobian
+#print axioms IntegralCubics.Circle.size
+#print axioms IntegralCubics.Circle.linear_bound
+#print axioms IntegralCubics.Circle.gap
+#print axioms IntegralCubics.Circle.no_integral_points
+#print axioms IntegralCubics.Circle.outside
+#print axioms IntegralCubics.Circle.classification
+#print axioms IntegralCubics.Split.coord_solve
+#print axioms IntegralCubics.Split.real_choices
+#print axioms IntegralCubics.split_arithmetic
+#print axioms IntegralCubics.circle_arithmetic
+#print axioms IntegralCubics.split_intersections
+#print axioms IntegralCubics.two_nonsquare
+#print axioms IntegralCubics.split_second_fibre
+#print axioms IntegralCubics.circle_second_fibre
+#print axioms IntegralCubics.original_split_line
+#print axioms IntegralCubics.original_circle_line

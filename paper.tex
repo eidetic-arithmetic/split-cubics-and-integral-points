@@ -1,0 +1,252 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\definecolor{ink}{HTML}{194E63}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdftitle={Split affine cubics with local points and no integral point},pdfauthor={Jason Gray}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\A}{\mathbb A}
+\newcommand{\G}{\mathbb G}
+\newcommand{\B}{\operatorname{Br}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\et}{\mathrm{\acute et}}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}
+\setlength{\emergencystretch}{1.35em}
+\raggedbottom
+\title{\vspace{-1.35em}Split affine cubics with local points\\and no integral point}
+\author{Jason Gray\thanks{Assisted by OpenAI Astra and Anthropic Claude.}}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.8em}
+\begin{abstract}
+We give a family of smooth integral models of affine cubic surfaces with
+points over every local ring and no integer points. Their rational fibres
+are simply connected ample log K3 surfaces with split boundary and geometric
+Picard group $\Z$. The Brauer group modulo constants has order one or two,
+according to a square test. In both cases the integral Brauer--Manin set
+is nonempty. The argument uses the two points where a line meets a conic.
+\end{abstract}
+
+\section{A split family}
+Harpaz \cite[Theorem~1.10 and \S4.2]{harpaz} proved that the integral
+Brauer--Manin obstruction can be insufficient even for a simply connected
+split log K3 surface. His cubic $((11x+5)y+3)z=3x+1$ has geometric Picard
+rank zero and Brauer quotient $\Z/2$. We compute that quotient in a
+rank-one family where it can vanish. We write $\B$ for the cohomological
+Brauer group and take the quotient by the image of $\B(\Q)$.
+
+\begin{theorem}\label{th:split}
+Let $d\ge2$ be an integer. Put $h=6(d-1)$, $X=h(2x-1)$, and $Y=h(2y-1)$.
+The model in the integral coordinates $x,y,z$ given by
+\begin{equation}\label{split}
+   \mathcal U_d:\quad (XY-1)z=X+dY-(d+1)
+\end{equation}
+is smooth over $\Z$. It has points over every commutative local ring,
+no point over $\Z$, and a nonempty integral Brauer--Manin set. Its rational
+fibre $U_d$ is a geometrically simply connected ample log K3 surface
+with a split boundary and $\Pic((U_d)_{\overline{\Q}})\simeq\Z$. Moreover
+\[
+ \B(U_d)/\B(\Q)\simeq
+ \begin{cases}
+  0 & \text{if $d$ is not a square},\\
+  \Z/2 & \text{if $d$ is a square}.
+ \end{cases}
+\]
+\end{theorem}
+
+For $d=2$ the two rational points $(7/12,7/12,0)$ and $(0,0,-3/5)$
+together supply an integral point at every prime. For $d=4$ there is
+a nonconstant Brauer class. In both examples taking $X,Y,z$ themselves
+as integral coordinates instead gives the entire line $X=Y=1$.
+The choice of integral model is essential.
+
+Here the integral Brauer--Manin set consists of points in
+$U_d(\R)\times\prod_p\mathcal U_d(\Z_p)$ whose local invariants sum to
+zero in $\Q/\Z$ for every class in $\B(U_d)$. The proof first constructs
+local points, then determines which characters on the hyperbola $XY=1$
+can occur as residues. Section~4 applies the same argument to a circle.
+
+\newpage
+\section{Local points, global exclusion, and geometry}
+The local assertion follows from the two triples
+\[
+   \left(\frac{h+1}{2h},\frac{h+1}{2h},0\right),\qquad
+   \left(0,0,-\frac{d+1}{h-1}\right).
+\]
+Indeed $2h(1-3(d-1))+(h-1)^2=1$. In a local ring at least one
+denominator is a unit, and substitution proves the claim. In the second
+triple the equality follows by multiplication, even when $h+1$ is a
+zero divisor.
+
+For integers $x,y$ we have $A=|X|\ge h$ and $B=|Y|\ge h$, with $h\ge d+3$.
+The right side of \eqref{split} is nonzero modulo $h$. Also
+\[
+ AB-1-(A+dB+d+1)=(A-d)(B-1)-2d-2>0 .
+\]
+Hence $0<|X+dY-(d+1)|<|XY-1|$, excluding all integer $z$.
+
+For smoothness work over an arbitrary field. If $2h=0$ then $h=0$,
+so the derivative in $z$ is $-1$. Otherwise $X,Y$ are affine coordinates.
+At a singular point we would have
+\[
+ XY=1,\quad X+dY=d+1,\quad Yz=1,\quad Xz=d.
+\]
+Then $X=dY$ and $(d-1)^2=(X-dY)^2=0$, contradicting $h\ne0$.
+The relative Jacobian criterion gives smoothness over $\Z$.
+
+\paragraph{A smooth compactification.}
+Over $\Q$ let $f=XY-1$, $g=X+dY-(d+1)$, and $T=\{f=0\}$. On $T$,
+multiplication of $g$ by $X$ gives $(X-1)(X-d)$. Thus the intersections
+with $g=0$ are transverse at $P=(1,1)$ and $Q=(d,1/d)$.
+The chart $g=fz$ is the blow-up of the plane at $P,Q$ with the strict
+transform of $T$ removed. On blowing up the projective plane at the
+same points we also remove the line at infinity. Write $H$ for the pullback
+of a line and $E_P,E_Q$ for the exceptional curves.
+
+The boundary curves have classes $H$ and $2H-E_P-E_Q$. They meet
+transversely at two rational points at infinity. Their sum is the ample
+anticanonical class of this degree-seven del Pezzo surface. The boundary
+is split in the sense of \cite[Definition~1.6]{harpaz}. Quotienting the
+free geometric Picard group on $H,E_P,E_Q$ by the two boundary classes
+leaves $\Z$.
+
+\paragraph{Simple connectivity.}
+On complex points the open chart $Xf\ne0$ is a two-torus with coordinates
+$X,u=f$. Its fundamental group surjects onto that of $U_d(\C)$ by
+general position. The coordinate loops based at $(1,-1)$ contract in the
+surface. For the $X$ loop use $Y=0$, $z=d+1-X$. For the $u$ loop use
+$X=1$, $Y=1+u$, $z=d$. Both lines fill the missing center. Thus
+$\pi_1(U_d(\C))=1$. Comparison with finite étale covers gives the
+geometric étale assertion.
+
+\newpage
+\section{Two specializations of a residue}
+Both Brauer calculations use the following consequence of purity. We use the residue sequence for a smooth divisor,
+functoriality of residues, and homotopy invariance as in \cite{cts}.
+
+\begin{lemma}\label{res}
+Suppose $T=\{f=0\}\subset\A^2_{\Q}$ is smooth and geometrically integral,
+and a line $g=0$ meets it transversely in two rational points $P,Q$ and
+nowhere else. For $U=\{fz=g\}$ there is an injection
+\[
+ \B(U)/\B(\Q)\ \lhook\joinrel\longrightarrow\
+ \ker\left(H^1_{\et}(T,\Q/\Z)\xrightarrow{(P^*,Q^*)}
+                  H^1(\Q,\Q/\Z)^2\right).
+\]
+\end{lemma}
+\begin{proof}
+Off $f=0$ projection identifies $U$ with $V=\A^2\setminus T$. Take the
+residue along $T$ of the restriction to $V$. A class with zero residue
+extends from $V$ to $\A^2$, whose Brauer group is $\B(\Q)$. Injectivity
+at the function field of the smooth integral surface $U$ proves the
+kernel assertion.
+
+At $P$, the functions $f,g$ are local parameters on the plane. In the
+chart $g=fz$, the exceptional line has parameter $z$ and local equation
+$f=0$ of multiplicity one. The residue there is the restriction of the
+specialization at $P$ to $\Q(z)$. It vanishes because the class extends
+over $U$. Restriction on characters is injective since $\Q(z)/\Q$ is regular. This proves the assertion at
+$P$, and the argument at $Q$ is identical.
+\end{proof}
+
+\paragraph{The split torus.}
+In Theorem~\ref{th:split} we have $T=\G_m$ with coordinate $X$.
+Evaluation at $P=1$ splits off the constant characters. Its kernel
+injects, by the fundamental group exact sequence, into the Galois
+invariants of the geometric characters. Since $\pi_1(T_{\overline{\Q}})
+=\widehat{\Z}(1)$, an invariant character of order $m$ requires
+$\mu_m\subset\Q$. The only nonzero possibility is the unique character
+of order two, lifted with value zero at $1$ by the cover $w^2=X$.
+Its value at $Q$ is zero exactly when $d$ is a square in $\Q$, equivalently
+in $\Z$.
+
+When $d$ is square the quaternion $\alpha=(X,1-XY)$ realizes this
+character. On $U_d$ its only possible residues occur at $X=0$, where the
+second entry is $1$, and at the two exceptional lines, where the first
+entry is $1$ or $d$. All vanish, so purity gives a class on $U_d$.
+Its residue on the \emph{plane} along $T$ is the nonsquare $X$ in
+$\Q(X)^\times/\Q(X)^{\times 2}$. This proves the formula for the quotient.
+
+\paragraph{The real place.}
+Constants pair trivially by reciprocity. For the remaining class, when
+present, the sum of the finite local invariants at the chosen integral
+points is $0$ or $1/2$ modulo $\Z$. Almost all vanish since the class
+extends over the model away from finitely many primes. At
+$(X,Y,z)=(2,1,1)$ and $(-2,-1,-2d-3)$ the symbol has entries $(2,-1)$
+and $(-2,-1)$, respectively. Their real invariants are $0$ and $1/2$.
+Choosing the real point accordingly completes the proof.
+
+\newpage
+\section{A norm-one example}
+\begin{theorem}\label{th:circle}
+Put $X=4x-2$ and $Y=4y-2$. The model
+\[
+  (X^2+Y^2-1)z=X+Y-1
+\]
+is smooth over $\Z$ with points over every commutative local ring and
+no integral point. Its rational fibre $U$ is geometrically simply connected
+with $\B(U)/\B(\Q)=0$. Its integral Brauer--Manin set is nonempty.
+\end{theorem}
+\begin{proof}
+Write $f=X^2+Y^2-1$ and $g=X+Y-1$. Use $(x,y,z)=(3/4,1/2,0)$
+or $(0,0,-5/7)$ since the denominators $4,7$ are coprime.
+For integers, $|X|,|Y|\ge2$, so $f>|X|+|Y|+1\ge|g|$ and
+$g\equiv-1\bmod 4$. This excludes every integer $z$. In characteristic
+two $f=-1$. Otherwise, where $f=g=0$ we have $P=(1,0)$ or $Q=(0,1)$
+in the plane. The gradients of $f,g$ are independent there, giving
+relative smoothness as before.
+
+Over $\C$ the fundamental group of $\A^2\setminus T$, with $T=\{f=0\}$,
+is normally generated by a meridian of $T$. Indeed one can fill any
+loop in the plane by a disk transverse to $T$, then excise small disks
+around the intersections. The resulting meridians are conjugate up
+to orientation since $T$ is connected. Inclusion into $U(\C)$ induces
+a surjection on fundamental groups. The line $g=z=0$ fills a meridian
+at $P$, proving simple connectivity and hence its étale counterpart.
+
+Here $T$ is the norm-one torus of $\Q(i)$, with $P=1$ and $Q=i$.
+After splitting over $\Q(i)$, the argument of Section~3 bounds the
+order of any character vanishing at $P$ by the roots of unity in
+$\Q(i)$, so it divides four. A nonzero kernel in Lemma~\ref{res}
+would contain a character of order two. Its unique possible normalized
+lift is the squaring cover of $T$, with constant kernel $\{\pm1\}$.
+But a rational $a+bi$ squaring to $i$ requires $a=b$ and $2a^2=1$,
+which is impossible. Thus evaluation at $Q$ excludes this lift. The
+Brauer assertion and reciprocity finish the proof.
+\end{proof}
+
+\paragraph{Changing the lattice.}
+Taking $X,Y,z$ integral gives two lines above $P,Q$ and the line
+$g=z=0$. If $\max(|X|,|Y|)\ge3$, then $f>|X|+|Y|+1$, forcing
+$g=z=0$. Testing $fg\ne0$ and $f\mid g$ on the 25 remaining pairs
+leaves exactly nine triples off the lines.
+\[
+\begin{gathered}
+(-2,-1,-1),\ (-2,0,-1),\ (-1,-2,-1),\ (-1,-1,-3),\ (-1,1,-1),\\
+(0,-2,-1),\ (0,0,1),\ (1,-1,-1),\ (1,1,1).
+\end{gathered}
+\]
+Both cubic closures are singular at $[X:Y:z:w]=[0:0:1:0]$. Thus these constructions do not cover a smooth projective cubic with a smooth hyperplane
+section at infinity. The Lean library covers the arithmetic, including
+the Jacobian tests. The geometric arguments are written proofs.
+
+\begingroup\small
+\begin{thebibliography}{2}
+\bibitem{cts}
+J.-L. Colliot-Thélène and A.~N. Skorobogatov.
+\href{https://doi.org/10.1007/978-3-030-74248-5}{\emph{The
+Brauer--Grothendieck Group}}. Springer, 2021.
+\bibitem{harpaz}
+Y. Harpaz. \href{https://doi.org/10.5802/aif.3132}{Geometry and arithmetic
+of certain log K3 surfaces}. \emph{Ann. Inst. Fourier}
+\textbf{67} (2017), 2167--2200.
+\end{thebibliography}
+\endgroup
+\end{document}
